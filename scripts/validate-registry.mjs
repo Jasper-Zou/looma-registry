@@ -74,17 +74,24 @@ function assertValidPluginId(id) {
 
 function isPrivateOrLoopbackHost(hostname) {
   const host = hostname.replace(/^\[|\]$/g, '').toLowerCase();
-  if (
-    host === 'localhost' ||
-    host.endsWith('.localhost') ||
-    host === '::1' ||
-    host === '0:0:0:0:0:0:0:1' ||
-    host === '0.0.0.0' ||
-    host.startsWith('fe80:') ||
-    host.startsWith('fc') ||
-    host.startsWith('fd')
-  ) {
+  if (host === 'localhost' || host.endsWith('.localhost') || host === '0.0.0.0') {
     return true;
+  }
+  // Strictly gate IPv6 prefix checks with `host.includes(':')` so public domains like `fdroid.org` / `fcdn.*`
+  // are never falsely blocked, while blocking `[::]`, `[::1]`, `fe80::/10`, `fc00::/7`, and ALL `::ffff:*`
+  // (including WHATWG URL hex-canonicalized `[::ffff:7f00:1]` from `[::ffff:127.0.0.1]`).
+  if (host.includes(':')) {
+    if (
+      /^[0:]+$/.test(host) ||
+      /^[0:]+:0*1$/.test(host) ||
+      host.startsWith('::ffff:') ||
+      /^0*(?::0*){4}:ffff:/.test(host) ||
+      /^fe[89ab][0-9a-f]:/.test(host) ||
+      /^f[cd][0-9a-f]{2}:/.test(host)
+    ) {
+      return true;
+    }
+    return false;
   }
   const ipVer = net.isIP(host);
   if (ipVer === 4) {
@@ -95,9 +102,6 @@ function isPrivateOrLoopbackHost(hostname) {
     if (a === 172 && b >= 16 && b <= 31) return true;
     if (a === 192 && b === 168) return true;
     if (a === 100 && b >= 64 && b <= 127) return true;
-  }
-  if (ipVer === 6 && host.startsWith('::ffff:')) {
-    return isPrivateOrLoopbackHost(host.slice(7));
   }
   return false;
 }
