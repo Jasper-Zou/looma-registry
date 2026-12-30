@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-30T08:00:00Z",
+  "plugins": [
+    {
+      "id": "official.split-scroll-sync",
+      "name": "分屏精准同步滚动与定位",
+      "nameEn": "Strict Split Scroll Sync & Locate",
+      "description": "左右分屏下基于全块级源码行号的分段线性严格对齐双向同步滚动；支持独立开关同步滚动、取消同步后可选点击文本双向跳转定位，以及左侧大纲智能路由至当前活跃编辑侧。",
+      "descriptionEn": "Strict source-line piecewise-linear bidirectional split scroll sync with independent click-to-locate toggle and smart outline routing to the active editing pane.",
+      "author": "Looma Core",
+      "license": "MIT",
+      "repository": "https://github.com/Jasper-Zou/looma-official-plugins",
+      "official": true,
+      "category": "editor",
+      "keywords": [
+        "split",
+        "scroll",
+        "sync",
+        "locate",
+        "outline",
+        "分屏",
+        "同步滚动",
+        "点击定位",
+        "大纲"
+      ],
+      "capabilities": ["ui.slot", "style.tokens"],
+      "apiVersion": "^1.0.0",
+      "latestVersion": "1.0.0",
+      "downloadUrl": "https://github.com/Jasper-Zou/looma-official-plugins/releases/download/split-scroll-sync-v1.0.0/official.split-scroll-sync-1.0.0.zip",
+      "sha256": "170bd6961de84ba2d7fe91667ccd8a4dbcd9f9db45c776c1b4a3e8b1aae449a8",
+      "sizeBytes": 8819
+    }
+  ]
+}
