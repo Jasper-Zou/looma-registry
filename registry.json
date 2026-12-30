@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-30T08:00:00Z",
+  "updatedAt": "2026-12-30T08:32:00Z",
   "plugins": [
     {
       "id": "official.split-scroll-sync",
@@ -26,10 +26,10 @@
       ],
       "capabilities": ["ui.slot", "style.tokens"],
       "apiVersion": "^1.0.0",
-      "latestVersion": "1.0.0",
-      "downloadUrl": "https://github.com/Jasper-Zou/looma-official-plugins/releases/download/split-scroll-sync-v1.0.0/official.split-scroll-sync-1.0.0.zip",
-      "sha256": "170bd6961de84ba2d7fe91667ccd8a4dbcd9f9db45c776c1b4a3e8b1aae449a8",
-      "sizeBytes": 8819
+      "latestVersion": "1.0.1",
+      "downloadUrl": "https://github.com/Jasper-Zou/looma-official-plugins/releases/download/split-scroll-sync-v1.0.1/official.split-scroll-sync-1.0.1.zip",
+      "sha256": "c7728e463e7dbc63f526faa053fbb5a7b454f3b0f8e2ffa4bddb25eca97c12b5",
+      "sizeBytes": 10367
     }
   ]
 }
